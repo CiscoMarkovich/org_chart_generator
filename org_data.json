@@ -1,0 +1,37 @@
+{
+  "employees": [
+    {
+      "name": "Chuck Robbins",
+      "reportsTo": "",
+      "location": "ATL",
+      "notes": "",
+      "title": "CEO",
+      "photoUrl": "Photos/thumbnails/Chuck Robbins.jpg"
+    },
+    {
+      "name": "Jeetu Patel",
+      "reportsTo": "Chuck Robbins",
+      "location": "SJC",
+      "notes": "",
+      "title": "President",
+      "photoUrl": null
+    },
+    {
+      "name": "Anurag Dhingra",
+      "reportsTo": "Jeetu Patel",
+      "location": "SJC",
+      "notes": "",
+      "title": "SVP Engineering",
+      "photoUrl": null
+    },
+    {
+      "name": "Claire Hockin",
+      "reportsTo": "Jeetu Patel",
+      "location": "SJC",
+      "notes": "",
+      "title": "SVP Marketing",
+      "photoUrl": null
+    }
+  ],
+  "errors": []
+}

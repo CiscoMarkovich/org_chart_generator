@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orgchart</title>
+    <!-- Suppress favicon requests to prevent 403 errors -->
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css?v=Local.4.27.3.59">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Main App -->
+    <div id="app">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1>Orgchart</h1>
+                    <p>Interactive Structure map <span style="font-size: 0.8rem; opacity: 0.7;">Local.4.27.3.59 data
+                            v20260414</span></p>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="org-search" placeholder="Search employees by name, title..."
+                        autocomplete="off">
+                    <div id="search-results" class="hidden"></div>
+                </div>
+                <div class="layout-toggle">
+                    <button id="btn-horizontal" class="active">Horizontal</button>
+                    <button id="btn-vertical">Vertical</button>
+                </div>
+            </div>
+        </header>
+
+        <div id="error-container" class="hidden">
+            <h3>Data Anomalies Noticed:</h3>
+            <ul id="error-list"></ul>
+        </div>
+
+        <main>
+            <div id="chart-container" class="layout-horizontal">
+                <!-- Org chart injected here -->
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js?v=Local.4.27.3.59"></script>
+</body>
+
+</html>
