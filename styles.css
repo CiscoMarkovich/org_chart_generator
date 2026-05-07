@@ -526,3 +526,77 @@ header p {
     border-color: #2563eb !important;
 }
 
+/* ==================================================
+   EMAIL ADDRESS COMPONENT
+================================================== */
+
+/* Container for the email field */
+.email-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+/* Email icon */
+.email-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: #888;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+/* Email text/link */
+.email-address {
+    font-size: 0.75rem;
+    color: #888;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+/* Hover state — matches primary blue */
+.email-address:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Email inside a .card (large node) */
+.card .email-container {
+    justify-content: center;
+    max-width: 100%;
+}
+
+.card .email-address {
+    max-width: 190px;
+    text-align: center;
+}
+
+/* Email inside a .small-card (compact node) */
+.small-card .email-container {
+    justify-content: flex-start;
+    margin-top: 4px;
+}
+
+.small-card .email-address {
+    max-width: 160px;
+    font-size: 0.7rem;
+}
+
+/* Focus state for accessibility */
+.email-address:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Truncation tooltip hint */
+.email-address[title] {
+    cursor: help;
+}

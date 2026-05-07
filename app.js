@@ -101,6 +101,43 @@ window.toggleFocus = function (name) {
     renderChart();
 };
 
+// function createSmallCardHtml(emp, hasChildren) {
+//     const titleHtml = emp.title 
+//         ? `<div class="title">${emp.title}</div>` 
+//         : '';
+
+//     // ✅ NEW: Email HTML block (compact version)
+//     const emailHtml = emp.email ? `
+//         <div class="email-container">
+//             <svg class="email-icon" viewBox="0 0 24 24" fill="none" 
+//                  stroke="currentColor" stroke-width="2"
+//                  stroke-linecap="round" stroke-linejoin="round">
+//                 <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+//                 <polyline points="2,4 12,13 22,4"></polyline>
+//             </svg>
+//             <a class="email-address"
+//                href="mailto:${emp.email}"
+//                title="${emp.email}"
+//                onclick="event.stopPropagation()">
+//                 ${emp.email}
+//             </a>
+//         </div>
+//     ` : '';
+
+//     const childrenIndicator = hasChildren 
+//         ? `<div class="children-indicator">+</div>` 
+//         : '';
+
+//     return `
+//         <div class="small-card">
+//             <div class="name">${emp.name}</div>
+//             ${titleHtml}
+//             ${emailHtml}
+//             ${childrenIndicator}
+//         </div>
+//     `;
+// }
+
 function createSmallCardHtml(emp, hasChildren) {
     let titleHtml = emp.title ? `<div class="title">${emp.title}</div>` : '';
     let childrenIndicator = hasChildren ? `<div class="children-indicator">+</div>` : '';
@@ -123,11 +160,30 @@ function createFullCardHtml(emp) {
     }
 
     const locationHtml = emp.location ? `
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
             <circle cx="12" cy="10" r="3"></circle>
         </svg>
         ${emp.location}
+    ` : '';
+
+    // ✅ NEW: Email HTML block
+    const emailHtml = emp.email ? `
+        <div class="email-container">
+            <svg class="email-icon" viewBox="0 0 24 24" fill="none" 
+                 stroke="currentColor" stroke-width="2" 
+                 stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <polyline points="2,4 12,13 22,4"></polyline>
+            </svg>
+            <a class="email-address" 
+               href="mailto:${emp.email}" 
+               title="${emp.email}"
+               onclick="event.stopPropagation()">
+                ${emp.email}
+            </a>
+        </div>
     ` : '';
 
     return `
@@ -137,6 +193,7 @@ function createFullCardHtml(emp) {
                 <div class="name">${emp.name}</div>
                 <div class="title">${emp.title || ''}</div>
                 <div class="location">${locationHtml}</div>
+                ${emailHtml}
             </div>
         </div>
     `;
@@ -326,10 +383,12 @@ function initSearch() {
             return;
         }
         
+        // Existing filter — replace with this
         let matches = globalEmployees.filter(emp => {
-            return (emp.name && emp.name.toLowerCase().includes(query)) ||
-                   (emp.title && emp.title.toLowerCase().includes(query)) ||
-                   (emp.location && emp.location.toLowerCase().includes(query));
+            return (emp.name     && emp.name.toLowerCase().includes(query))     ||
+                   (emp.title    && emp.title.toLowerCase().includes(query))    ||
+                   (emp.location && emp.location.toLowerCase().includes(query)) ||
+                   (emp.email    && emp.email.toLowerCase().includes(query));   // ✅ NEW
         });
         
         // Sort name matches first
@@ -349,10 +408,13 @@ function initSearch() {
             matches.forEach(emp => {
                 const isTitleMatch = !(emp.name && emp.name.toLowerCase().includes(query)) && (emp.title && emp.title.toLowerCase().includes(query));
                 const isLocMatch = !(emp.name && emp.name.toLowerCase().includes(query)) && !isTitleMatch && (emp.location && emp.location.toLowerCase().includes(query));
-                
+                const isEmailMatch = !(emp.name && emp.name.toLowerCase().includes(query)) && !isTitleMatch && !isLocMatch && 
+                     (emp.email && emp.email.toLowerCase().includes(query)); // ✅ NEW
+
                 let prefix = '';
                 if (isTitleMatch) prefix = 'title: ';
                 else if (isLocMatch) prefix = 'location: ';
+                else if (isEmailMatch) prefix = 'email: ';   // ✅ NEW
                 else prefix = 'name: ';
                 
                 const div = document.createElement('div');

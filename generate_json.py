@@ -31,7 +31,8 @@ def process_data():
         "reportsTo": ["reports to", "manager", "reports_to", "reports-to"],
         "location": ["location", "city", "country", "work location"],
         "notes": ["notes", "description", "details"],
-        "title": ["title", "job title", "role"]
+        "title": ["title", "job title", "role"],
+        "email": ["email", "email address", "work email", "corporate email", "mail", "e-mail"]
     }
     
     for key, possible_names in targets.items():
@@ -130,6 +131,21 @@ def process_data():
             else:
                 emp["reportsTo"] = all_names_lower[r_lower]
                 
+        # 3. ✅ NEW: Validate and normalise email
+        
+        email = emp.get("email", "")
+        if email:
+            if "@" not in email or "." not in email.split("@")[-1]:
+                errors.append(
+                    f"Invalid email format for '{name}': '{email}'. Field will be cleared."
+                )
+                emp["email"] = ""
+            else:
+                emp["email"] = email.lower().strip()
+        else:
+            emp["email"] = ""
+         
+        
         employees.append(emp)
 
     output = {
